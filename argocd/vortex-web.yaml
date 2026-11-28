@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vortex-web
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Vortex-cloud1997/vortex-k8s.git
+    targetRevision: main
+    path: vortex-web
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: vortex
+
