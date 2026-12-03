@@ -1,0 +1,20 @@
+# Orden de trabajo para ArgoCD: desplegar asistencia-k8s/asistencia-app en el namespace asistencia.
+# La recoge la Application "root" (app of apps) al hacer merge en main.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: asistencia-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Vortex-cloud1997/asistencia-k8s.git
+    targetRevision: main
+    path: asistencia-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: asistencia
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
